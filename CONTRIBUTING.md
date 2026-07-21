@@ -23,7 +23,7 @@ Let's say you wish to add a new command. Assuming your new command is named `foo
 3. Don't forget to introduce it in `Commands.md`.
 4. Update `./etc/git-extras-completion.zsh`. Just follow existing code.
 5. (Optional) Update `./etc/bash_completion.sh`.
-6. (Optional) Update `./etc/git-extras.fish`.
+6. (Optional) Add `./etc/fish_completions/git-foo.fish`.
 7. (Optional) Add a test under `./tests`.
 8. Run `./check_integrity.sh foo` to check if all done. (You may also run `./check_integrity.sh` to check all commands.)
 
