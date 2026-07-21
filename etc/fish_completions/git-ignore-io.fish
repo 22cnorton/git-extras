@@ -3,10 +3,21 @@ complete -c git-ignore-io -e
 complete -c git -n '__fish_git_using_command ignore-io' -f -d "Get sample gitignore file"
 
 
-# add flags for ignore-io subcommand
 function __fish_git_extra_get_ignore_io_types
-    git ignore-io -l | string replace -r --all -- "\t+" "\n" | string replace -r -- "\$" "\t"
+    set -f cache_path "$HOME/.gi_list"
+    if test -d "$XDG_CACHE_HOME" 
+        set cache_path "$XDG_CACHE_HOME/git-extras/gi_list"
+        mkdir -p "$XDG_CACHE_HOME/git-extras/"
+    end
+
+    set -f gitignore_io_url "https://www.toptal.com/developers/gitignore/api/"
+    if not test -f "$cache_path"
+        curl -L -s "$gitignore_io_url/list" > "$cache_path"
+    end
+    
+    string split ',' < "$cache_path"
 end
+# add flags for ignore-io subcommand
 complete -c git-ignore-io -x -a '(__fish_git_extra_get_ignore_io_types)'
 complete -c git-ignore-io -x -s a -l append -a '(__fish_git_extra_get_ignore_io_types)' -d 'append .gitignore'
 complete -c git-ignore-io -x -s r -l replace -a '(__fish_git_extra_get_ignore_io_types)' -d 'replace .gitignore'
